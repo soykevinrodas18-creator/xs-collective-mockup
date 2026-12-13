@@ -66,6 +66,12 @@
     return null;
   };
 
+  // decode the next frames off the main thread so drawImage never stalls on a decode
+  var predecode = function (st, idx) {
+    for (var k = -3; k <= 6; k++) { var im = st.frames[idx + k];
+      if (im && im.ok && !im.dec && im.decode) { im.dec = true; im.decode().catch(function () {}); } }
+  };
+
   var draw = function (st, idx) {
     var img = nearest(st, idx); if (!img) return;
     var c = st.canvas, dpr = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
@@ -93,18 +99,22 @@
     });
   };
 
+  var scan = function () { document.querySelectorAll('.seq').forEach(init); };
+  scan(); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan);
   var tick = function () {
-    document.querySelectorAll('.seq').forEach(init);
     seqs.forEach(function (st) {
+      if (!st.visible && st.settled) return;
       var r = st.sec.getBoundingClientRect(), span = r.height - innerHeight;
       st.p = span > 0 ? clamp(-r.top / span, 0, 1) : 0;
       var target = st.p * (st.count - 1);
       st.cur = reduce ? target : st.cur + (target - st.cur) * st.smooth;
       if (Math.abs(target - st.cur) < 0.01) st.cur = target;
       var idx = Math.round(st.cur);
-      if (st.visible && idx !== st.drawn) { draw(st, idx); st.drawn = idx; }
+      if (st.visible && idx !== st.drawn) { draw(st, idx); st.drawn = idx; predecode(st, idx); }
       var p = st.cur / (st.count - 1);
-      st.sec.style.setProperty('--p', p.toFixed(4));
+      st.settled = st.cur === target;
+      var ps = p.toFixed(4); if (ps === st.lastP) return; st.lastP = ps;
+      st.sec.style.setProperty('--p', ps);
       if (st.flashes.length) {
         var fl = 0;
         st.flashes.forEach(function (f) { var d = Math.abs(p - f[0]) / f[1]; if (d < 1) fl = Math.max(fl, Math.cos(d * Math.PI / 2)); });
