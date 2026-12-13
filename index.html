@@ -181,7 +181,6 @@ button,input,select{font:inherit;color:inherit}
 .hero-top .hdr .logo{opacity:0;pointer-events:none}
 .hdr .logo{transition:opacity .35s}
 .menu-open .hdr .logo{opacity:1!important;pointer-events:auto!important}
-@media (prefers-reduced-motion:reduce){.hero-pin{height:auto}.hero-pin .hero{position:relative;height:auto;min-height:100vh}.hero-top .hdr .logo{opacity:1}}
 
 /* hero intro animation */
 .intro{opacity:0;transform:translateY(40px);animation:up 1.1s var(--ease) forwards}
@@ -432,9 +431,13 @@ section{position:relative}
 @media (max-width:380px){
   .btn{letter-spacing:.12em;font-size:12px;gap:10px}
 }
+/* reduced motion = calmer, not frozen: keep videos, scroll-driven scenes, the date flip and fades;
+   drop endless decorative loops and big slides/zooms */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv,.intro{opacity:1;transform:none}.clip{clip-path:none}
+  .grain,.sheen::before,.scrollcue i::after,.tba::before,.hero-bg img,.hero-bg video{animation:none!important}
+  .rv{transform:none;transition:opacity .9s var(--ease)}
+  .intro{transform:none;animation-name:fadeIn}
   html{scroll-behavior:auto}
 }
 </style>
@@ -720,10 +723,10 @@ section{position:relative}
   wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-final')){ finalOn=e.detail.on; onScroll(); } });
   // intro: the crowd photo comes alive (AI video), then hands over to the scroll frames
   var wvid=wwd.querySelector('.wwd-vid:not(.wwd-vid-end)'), evid=wwd.querySelector('.wwd-vid-end');
-  function introLive(on){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) on=false; wwd.classList.toggle('intro-live',on); if(wvid.currentSrc){ if(on){tryPlay(wvid);} else setTimeout(function(){ if(!wwd.classList.contains('intro-live')) wvid.pause(); },900); } }
+  function introLive(on){ wwd.classList.toggle('intro-live',on); if(wvid.currentSrc){ if(on){tryPlay(wvid);} else setTimeout(function(){ if(!wwd.classList.contains('intro-live')) wvid.pause(); },900); } }
   wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-intro')) introLive(e.detail.on); });
   // final screen: the last crowd photo comes alive too
-  function endLive(on){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) on=false; wwd.classList.toggle('end-live',on);
+  function endLive(on){ wwd.classList.toggle('end-live',on);
     if(on){ if(!evid.currentSrc){ evid.src=innerWidth<=760?evid.dataset.srcM:evid.dataset.src; } tryPlay(evid); }
     else setTimeout(function(){ if(!wwd.classList.contains('end-live')) evid.pause(); },900); }
   wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-final')) endLive(e.detail.on); });
@@ -737,7 +740,7 @@ section{position:relative}
 
   // hero: pinned scroll, the hero logo shrinks and lands on the header logo
   (function(){
-    var pin=d.getElementById('heroPin'); if(!pin||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var pin=d.getElementById('heroPin'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches; if(!pin) return;
     var h1=pin.querySelector('h1'), mark=h1.querySelector('.logo-mark'), bg=d.getElementById('heroBg'),
         rest=d.getElementById('heroRest'), cue=d.getElementById('heroCue'), dim=d.getElementById('heroDim'),
         hlogo=d.querySelector('.hdr .logo img'), ctas=rest.querySelector('.hero-ctas'), root=d.documentElement, last=-1;
@@ -753,7 +756,7 @@ section{position:relative}
         mark.style.transform='translate3d('+(dx*e)+'px,'+(dy*e)+'px,0) scale('+(1+(sc-1)*e)+')';
         mark.style.opacity=p>.96?0:1;
         root.classList.toggle('hero-top',p<.96);
-        bg.style.transform='scale('+(1+p*.16)+')';
+        if(!calm) bg.style.transform='scale('+(1+p*.16)+')';
         dim.style.opacity=(p*.55).toFixed(3);
         var f=Math.min(1,p*2.4);
         rest.style.opacity=(1-f).toFixed(3); rest.style.transform='translateY('+(-f*70)+'px)';
@@ -770,9 +773,9 @@ section{position:relative}
   })();
 
 
-  // background videos (hero + event): load the right size, play only while on screen, poster only with reduced motion
+  // background videos (hero + event): load the right size, play only while on screen
   (function(){
-    var still=matchMedia('(prefers-reduced-motion:reduce)').matches, small=innerWidth<=760;
+    var still=false, small=innerWidth<=760;
     d.querySelectorAll('video.bgvid').forEach(function(v){
       if(small && v.dataset.posterM) v.poster=v.dataset.posterM;
       if(still){ v.removeAttribute('autoplay'); return; }
@@ -820,7 +823,7 @@ section{position:relative}
   // next event: split-flap board, cascade reveal of the date
   (function(){
     var board=d.querySelector('.flipboard'); if(!board) return;
-    var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var reduce=false; // the date flip is short and stops by itself, so it stays on with reduced motion too
     function parts(el){ if(!el._p){ var k=el.children; el._p={t:k[0].firstChild,b:k[1].firstChild,ft:k[2],fb:k[3]}; if(el._v==null) el._v=el.getAttribute('data-v'); } return el._p; }
     function setAll(el,v){ var c=parts(el); el._v=v; [c.t,c.b,c.ft.firstChild,c.fb.firstChild].forEach(function(n){ n.textContent=v; }); }
     function flip(el,nv,dur,bounce){
