@@ -403,7 +403,8 @@ section{position:relative}
   .hero{padding-bottom:110px}
   .hero h1{width:94vw}
   .logo img{height:32px}
-  .hero-ctas .btn{flex:1 1 100%}
+  .hero-ctas{width:100%;max-width:440px}
+  .hero-ctas .btn{flex:1 1 100%;min-width:0;padding:0 18px}
   .scrollcue{display:none}
   .about-facts{grid-template-columns:1fr 1fr 1fr}
   .about-facts dd{font-size:18px}
@@ -411,13 +412,16 @@ section{position:relative}
   .event-grid div{border-right:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
   .event-grid div:last-child{border-bottom:0}
   .event-grid dd{margin-top:0}
-  .event-ctas .btn{flex:1 1 100%}
+  .event-ctas .btn{flex:1 1 100%;min-width:0;padding:0 18px}
   .fields{grid-template-columns:1fr}
   .form-foot .btn{width:100%}
   .ftr-row{grid-template-columns:1fr}
   .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;transform:translateY(140%);transition:transform .5s var(--ease)}
   .mcta.show{transform:none}
   .mcta .btn{width:100%;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+}
+@media (max-width:380px){
+  .btn{letter-spacing:.12em;font-size:12px;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -451,7 +455,7 @@ section{position:relative}
 <section class="hero">
   <div class="hero-bg" id="heroBg">
     <video id="heroVid" class="bgvid" muted loop playsinline autoplay preload="auto" poster="img/hero-poster.jpg" aria-hidden="true"
-           data-src="video/hero.mp4" data-src-m="video/hero-m.mp4"></video>
+           data-src="video/hero.mp4" data-src-m="video/hero.mp4"></video>
   </div>
   <h1 class="intro d1">
     <span class="logo-mark">
@@ -527,8 +531,8 @@ section{position:relative}
          data-focus="0:0.5,0.3:0.5,0.55:0.55,1:0.45">
   <div class="sticky">
     <canvas class="seq-canvas" aria-hidden="true"></canvas>
-    <video class="wwd-vid bgvid" muted loop playsinline preload="none" aria-hidden="true" poster="img/wwd-poster.jpg" data-src="video/wwd.mp4" data-src-m="video/wwd-m.mp4"></video>
-    <video class="wwd-vid wwd-vid-end" muted loop playsinline preload="none" aria-hidden="true" poster="img/wwd-end-poster.jpg" data-src="video/wwd-end.mp4" data-src-m="video/wwd-end-m.mp4"></video>
+    <video class="wwd-vid bgvid" muted loop playsinline preload="none" aria-hidden="true" poster="img/wwd-poster.jpg" data-src="video/wwd.mp4" data-src-m="video/wwd.mp4"></video>
+    <video class="wwd-vid wwd-vid-end" muted loop playsinline preload="none" aria-hidden="true" poster="img/wwd-end-poster.jpg" data-src="video/wwd-end.mp4" data-src-m="video/wwd-end.mp4"></video>
     <div class="seq-shade" aria-hidden="true"></div>
     <div class="wwd-scrim" aria-hidden="true"></div>
 
