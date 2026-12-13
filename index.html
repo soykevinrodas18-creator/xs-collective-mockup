@@ -694,6 +694,15 @@ section{position:relative}
   var d=document, hdr=d.getElementById('hdr'), body=d.body, mcta=d.getElementById('mcta');
   d.getElementById('yr').textContent=new Date().getFullYear();
 
+  // iPhone Low Power Mode / data saver block muted autoplay: remember the blocked videos
+  // and start them on the first tap, which counts as a user gesture
+  var blocked=[];
+  function tryPlay(v){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){ if(blocked.indexOf(v)<0) blocked.push(v); }); }
+  function unlock(){ var list=blocked.splice(0); list.forEach(function(v){
+      var r=v.getBoundingClientRect(), onScreen=r.bottom>0&&r.top<innerHeight, live=getComputedStyle(v).opacity!=='0';
+      if(onScreen&&live) tryPlay(v); else if(blocked.indexOf(v)<0) blocked.push(v); }); }
+  ['touchend','click','keydown'].forEach(function(t){ d.addEventListener(t,unlock,{passive:true}); });
+
   // header + mobile CTA on scroll
   var apply=d.getElementById('apply'), applyVisible=false, footVisible=false, finalOn=false;
   function onScroll(){
@@ -711,18 +720,18 @@ section{position:relative}
   wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-final')){ finalOn=e.detail.on; onScroll(); } });
   // intro: the crowd photo comes alive (AI video), then hands over to the scroll frames
   var wvid=wwd.querySelector('.wwd-vid:not(.wwd-vid-end)'), evid=wwd.querySelector('.wwd-vid-end');
-  function introLive(on){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) on=false; wwd.classList.toggle('intro-live',on); if(wvid.currentSrc){ if(on){var pr=wvid.play(); if(pr&&pr.catch)pr.catch(function(){});} else setTimeout(function(){ if(!wwd.classList.contains('intro-live')) wvid.pause(); },900); } }
+  function introLive(on){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) on=false; wwd.classList.toggle('intro-live',on); if(wvid.currentSrc){ if(on){tryPlay(wvid);} else setTimeout(function(){ if(!wwd.classList.contains('intro-live')) wvid.pause(); },900); } }
   wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-intro')) introLive(e.detail.on); });
   // final screen: the last crowd photo comes alive too
   function endLive(on){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) on=false; wwd.classList.toggle('end-live',on);
-    if(on){ if(!evid.currentSrc){ evid.src=innerWidth<=760?evid.dataset.srcM:evid.dataset.src; } var pr=evid.play(); if(pr&&pr.catch)pr.catch(function(){}); }
+    if(on){ if(!evid.currentSrc){ evid.src=innerWidth<=760?evid.dataset.srcM:evid.dataset.src; } tryPlay(evid); }
     else setTimeout(function(){ if(!wwd.classList.contains('end-live')) evid.pause(); },900); }
   wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-final')) endLive(e.detail.on); });
   introLive(!!wwd.querySelector('.st-intro.on') || wwd.getBoundingClientRect().top>0);
   // never decode video that is off screen: pause both when the section leaves, resume the live one when it returns
   new IntersectionObserver(function(es){ var vis=es[0].isIntersecting;
     if(!vis){ evid.pause(); }
-    else if(wwd.classList.contains('end-live') && evid.currentSrc){ var pr=evid.play(); if(pr&&pr.catch)pr.catch(function(){}); }
+    else if(wwd.classList.contains('end-live') && evid.currentSrc){ tryPlay(evid); }
   }).observe(wwd);
 
 
@@ -771,7 +780,7 @@ section{position:relative}
       new IntersectionObserver(function(es){es.forEach(function(e){
         if(e.isIntersecting){
           if(!loaded){ v.src=small?v.dataset.srcM:v.dataset.src; loaded=true; }
-          var p=v.play(); if(p&&p.catch) p.catch(function(){});
+          tryPlay(v);
         } else if(loaded){ v.pause(); }
       })},{rootMargin:'200px 0px'}).observe(v);
     });
