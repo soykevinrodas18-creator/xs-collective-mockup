@@ -286,7 +286,8 @@ section{position:relative}
 /* what we do: cinematic scroll */
 .wwd-seq{height:520vh}
 .wwd-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease);pointer-events:none;filter:brightness(.85)}
-.wwd-seq.intro-live .wwd-vid:not(.wwd-vid-end),.wwd-seq.end-live .wwd-vid-end{opacity:1}
+/* a video layer only shows once frames are really playing, so a phone that can't play it keeps the photo, never black */
+.wwd-seq.intro-live .wwd-vid.ready:not(.wwd-vid-end),.wwd-seq.end-live .wwd-vid-end.ready{opacity:1}
 .wwd-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%),linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 45%)}
 .wwd-seq .stage{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(70px,12vh,140px)}
 .st-intro{justify-content:center!important;align-items:center;text-align:center;padding-bottom:0!important;background:radial-gradient(60% 50% at 50% 50%,rgba(0,0,0,.6),transparent 80%)}
@@ -723,6 +724,8 @@ section{position:relative}
   wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-final')){ finalOn=e.detail.on; onScroll(); } });
   // intro: the crowd photo comes alive (AI video), then hands over to the scroll frames
   var wvid=wwd.querySelector('.wwd-vid:not(.wwd-vid-end)'), evid=wwd.querySelector('.wwd-vid-end');
+  [wvid,evid].forEach(function(v){ function ok(){ if(v.currentTime>0) v.classList.add('ready'); }
+    v.addEventListener('playing',ok); v.addEventListener('timeupdate',ok); });
   function introLive(on){ wwd.classList.toggle('intro-live',on); if(wvid.currentSrc){ if(on){tryPlay(wvid);} else setTimeout(function(){ if(!wwd.classList.contains('intro-live')) wvid.pause(); },900); } }
   wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-intro')) introLive(e.detail.on); });
   // final screen: the last crowd photo comes alive too
