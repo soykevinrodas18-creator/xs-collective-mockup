@@ -775,7 +775,10 @@ section{position:relative}
 
   // reveal on scroll
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-  d.querySelectorAll('.rv,.clip').forEach(function(el){io.observe(el)});
+  d.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  // a fully clipped element never reports as intersecting, so watch its parent instead
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target._clip.classList.add('in');cio.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+  d.querySelectorAll('.clip').forEach(function(el){var w=d.createElement('div');w.className='clip-wrap';el.parentNode.insertBefore(w,el);w.appendChild(el);w._clip=el;cio.observe(w)});
   new IntersectionObserver(function(es){es.forEach(function(e){applyVisible=e.isIntersecting});onScroll()},{threshold:.05}).observe(apply);
   new IntersectionObserver(function(es){es.forEach(function(e){footVisible=e.isIntersecting});onScroll()}).observe(d.querySelector('.ftr'));
 
