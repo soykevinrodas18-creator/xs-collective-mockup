@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EXCESS® | XS Collective — House Music Events, Tempe AZ</title>
+<meta name="claude:search" content="Website mockup for EXCESS, a house music and DJ events collective in Tempe, Arizona. Visitors scroll through a black, white and chrome nightlife page with the chrome EXCESS logo, a teaser for the next event dated 01.12.27, a scroll-driven cinematic section and a preview DJ application form. A premium club landing page.">
+<meta name="description" content="EXCESS® (XS Collective) is a new house music and DJ events company in Tempe, Arizona. Next event 01.12.27. DJs, apply to play our events.">
+<meta name="robots" content="index, follow">
+<!-- When the domain is set: add <link rel="canonical" href="https://DOMAIN/"> and make og:image / og:url absolute URLs. -->
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EXCESS® | XS Collective">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="EXCESS® | XS Collective — House Music, Tempe AZ">
+<meta property="og:description" content="Beyond the ordinary. Where the music moves you. House music events and DJ stations in Tempe, AZ. DJs: apply to play.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EXCESS chrome logo over a dark club with a DJ booth">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "EXCESS",
+  "alternateName": ["EXCESS®", "XS Collective"],
+  "slogan": "Beyond the ordinary. Where the music moves you.",
+  "description": "A new DJ and house music events company in Tempe, Arizona, creating house music events and DJ stations.",
+  "areaServed": { "@type": "City", "name": "Tempe, Arizona" },
+  "sameAs": ["https://www.instagram.com/excesscollective/"],
+  "founder": { "@type": "Person", "name": "Brian Garcia", "sameAs": "https://on.soundcloud.com/tI0GeNZLuVQx9DjOn2" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/logo.webp" type="image/webp">
+<link rel="preload" as="image" href="img/hero-poster.jpg">
+<link rel="stylesheet" href="css/cinematic-seq.css">
+<style>
+:root{
+  --black:#000; --ink:#0a0a0a; --char:#141414; --line:rgba(255,255,255,.14);
+  --white:#fff; --dim:rgba(255,255,255,.62); --faint:rgba(255,255,255,.6);
+  --display:"Anton","Impact","Arial Narrow Bold",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --pad:clamp(20px,5vw,72px);
+  --chrome:linear-gradient(180deg,#ffffff 0%,#d9d9d9 38%,#8c8c8c 50%,#f2f2f2 66%,#a8a8a8 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--black);color:var(--white);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+::selection{background:#fff;color:#000}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.apply :focus-visible{outline-color:#000}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:#fff;color:#000;padding:12px 18px;font-weight:700;font-size:14px;transition:top .2s}
+.skip:focus{top:16px}
+.hero-top .hdr .logo:focus-visible{opacity:1}
+.stage:focus-within{opacity:1;filter:none;transform:none}
+
+/* film grain */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:100;opacity:.075;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+
+/* type */
+.label{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:14px}
+.label::before{content:"";width:28px;height:1px;background:currentColor}
+.h-xl{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
+.h-lg{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(44px,7.2vw,112px)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--dim);max-width:34em}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 30px;
+  font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:1px solid #fff;overflow:hidden;isolation:isolate;
+  transition:color .45s var(--ease),transform .3s var(--ease);cursor:pointer;background:none;white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease)}
+.btn .arr{transition:transform .45s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:#fff;color:#000}
+.btn-primary::before{background:#000}
+.btn-primary:hover{color:#fff}
+.btn-primary:hover::before,.btn-ghost:hover::before{transform:scaleY(1)}
+.btn-ghost{color:#fff}
+.btn-ghost::before{background:#fff}
+.btn-ghost:hover{color:#000}
+.btn-sm{height:42px;padding:0 20px;font-size:11px}
+/* hero buttons: chrome primary with a passing shine (from the logo), glass ghost */
+.hero-ctas .btn{height:58px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+.hero-ctas .btn-primary{background:linear-gradient(180deg,#fff 0%,#e9ebee 38%,#b9bec6 52%,#f4f5f7 78%,#d4d7dc 100%);border-color:rgba(255,255,255,.9);
+  box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 28px -6px rgba(255,255,255,.45),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.25)}
+.hero-ctas .btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.95) 50%,transparent);mix-blend-mode:soft-light;transform:skewX(-20deg);animation:btnShine 4.5s var(--ease) 1.8s infinite}
+.hero-ctas .btn-primary:hover::after{animation:none;opacity:0}
+@keyframes btnShine{0%{left:-60%}35%,100%{left:130%}}
+.hero-ctas .btn-ghost{background:rgba(10,10,10,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.55)}
+.hero-ctas .btn-ghost:hover{border-color:#fff}
+@media (prefers-reduced-motion:reduce){.hero-ctas .btn-primary::after{animation:none;display:none}}
+.ico{width:18px;height:18px;flex:none;display:block;transition:transform .45s var(--ease)}
+.ico-sc{width:30px;height:17px}
+.btn:hover .ico{transform:scale(1.12) rotate(-6deg)}
+.icon-btn{width:44px;height:44px;padding:0;border-radius:50%}
+.icon-btn .ico{width:20px;height:20px}
+.ftr-row a .ico{width:20px;height:20px}
+.ftr-row a .ico-sc{width:32px;height:18px}
+.ftr-row a:hover .ico{transform:scale(1.12)}
+.ftr-row a.ftr-ig .ico{width:28px;height:28px}
+.ftr-row a.ftr-ig::after{display:none}
+.ftr-col-ig{display:flex;flex-direction:column;align-items:center;width:max-content}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:22px var(--pad);transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+.hdr.scrolled{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;border-color:var(--line)}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:.04em;line-height:1;display:inline-flex;align-items:flex-start}
+.logo sup,.reg{font-family:var(--body);font-size:.36em;font-weight:600;margin-left:.12em;line-height:1;position:relative;top:.1em}
+.nav{display:flex;align-items:center;gap:38px}
+.nav a.link{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;position:relative;padding:6px 0}
+.nav a.link::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav a.link:hover::after{transform:scaleX(1);transform-origin:left}
+.nav a.link.accent{color:#fff}
+.nav-btns{display:flex;gap:10px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:none;cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1px;background:#fff;transition:transform .35s var(--ease),opacity .2s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:25px}
+.menu-open .burger span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+
+/* official logo (never recreated, always original proportions) */
+.logo img{height:40px;width:auto;transition:filter .4s,transform .4s var(--ease)}
+.logo:hover img{filter:drop-shadow(0 0 10px rgba(255,255,255,.45));transform:scale(1.03)}
+.logo-mark{position:relative;display:inline-block;line-height:0}
+.logo-mark img{width:100%;height:auto;display:block}
+.sheen{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask:url(img/logo.webp) center/100% 100% no-repeat;mask:url(img/logo.webp) center/100% 100% no-repeat;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) no-repeat;background-size:300% 100%;
+  background-position:120% 0;animation:sheen 7s var(--ease) 1.6s infinite;mix-blend-mode:screen}
+@keyframes sheen{0%{background-position:120% 0}35%,100%{background-position:-20% 0}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px var(--pad) 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img,.hero-bg video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:kb 22s var(--ease) both;filter:brightness(.66);display:block}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 55%,#000 100%)}
+.hero::before{content:"";position:absolute;left:50%;top:46%;width:min(1100px,120vw);height:60%;transform:translate(-50%,-50%);z-index:-1;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.72),rgba(0,0,0,0) 68%)}
+.hero h1{width:min(980px,90vw,max(300px,calc((100svh - 430px) * 2.28)));margin:0 auto}
+.hero h1 img{filter:drop-shadow(0 10px 40px rgba(0,0,0,.65))}
+.tagline{font-size:clamp(19px,2.2vw,30px);font-weight:500;line-height:1.25;letter-spacing:-.01em;max-width:24em;margin:clamp(22px,3vw,38px) auto 0}
+.hero .hero-loc{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.hero .hero-loc::before,.hero .hero-loc::after{content:"";width:28px;height:1px;background:var(--chrome)}
+.hero-ctas{justify-content:center;margin-top:clamp(28px,3.4vw,44px)}
+.scrollcue{position:absolute;bottom:32px;right:var(--pad);width:max-content;flex-direction:column;font-size:10px}
+.tagline em{font-style:normal;color:var(--dim)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.loc{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.scrollcue{display:flex;align-items:center;gap:10px}
+.scrollcue i{display:block;width:1px;height:46px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.scrollcue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:cue 2s var(--ease) infinite}
+@keyframes cue{to{top:110%}}
+
+/* hero pinned scroll: logo flies into the header */
+.hero-pin{position:relative;height:155vh;height:155svh}
+.hero-top .hdr.scrolled{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
+.hero-pin .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+.hero-bg{will-change:transform}
+.hero .logo-mark{will-change:transform;transform-origin:0 0}
+.hero-rest{will-change:transform,opacity;display:flex;flex-direction:column;align-items:center}
+.hero-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:-1}
+.hero-top .hdr .logo{opacity:0;pointer-events:none}
+.hdr .logo{transition:opacity .35s}
+.menu-open .hdr .logo{opacity:1!important;pointer-events:auto!important}
+@media (prefers-reduced-motion:reduce){.hero-pin{height:auto}.hero-pin .hero{position:relative;height:auto;min-height:100vh}.hero-top .hdr .logo{opacity:1}}
+
+/* hero intro animation */
+.intro{opacity:0;transform:translateY(40px);animation:up 1.1s var(--ease) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.75s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;background:#000}
+.marquee-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,3.4vw,48px);line-height:1;padding-right:.9em;white-space:nowrap;display:inline-flex;align-items:center;gap:.9em}
+.marquee span b{font-weight:400;-webkit-text-stroke:1px #fff;color:transparent}
+.marquee span::after{content:"";width:.28em;height:.28em;background:#fff;border-radius:50%}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(90px,12vw,170px) var(--pad)}
+.wrap{max-width:1440px;margin:0 auto}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.about-copy .h-lg{margin:28px 0 34px}
+.about-copy p+p{margin-top:18px}
+.about-facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line)}
+.about-facts div{padding:20px 16px 0 0}
+.about-facts dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.about-facts dd{font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,2vw,28px);line-height:1.1;margin-top:8px}
+.frame{position:relative;overflow:hidden;background:#111}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .8s}
+.about-img{aspect-ratio:4/5}
+.about-img img{filter:brightness(.8)}
+.about-img:hover img{transform:scale(1.05);filter:brightness(.95)}
+.frame-tag{position:absolute;left:18px;bottom:16px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--dim)}
+
+/* event */
+.event{min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:clamp(100px,12vw,170px) var(--pad)}
+.event-bg{position:absolute;inset:0;z-index:-2}
+.event-bg img,.event-bg video{width:100%;height:100%;object-fit:cover;filter:brightness(.78) contrast(1.08);display:block}
+.event::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(0,0,0,.5),rgba(0,0,0,.25) 70%,rgba(0,0,0,.55)),linear-gradient(180deg,#000 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 84%,#000 100%)}
+.event-inner{width:100%;text-align:center}
+.event .label{justify-content:center}
+.event .label::after{content:"";width:28px;height:1px;background:currentColor}
+.date{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(76px,19vw,320px);margin:26px 0 10px;letter-spacing:-.01em;display:flex;justify-content:center;gap:.04em}
+.date .dot{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:.6}
+.date{-webkit-text-fill-color:transparent}
+/* next event: split-flap board (date) */
+.flipboard{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3.4vw,40px);margin:clamp(24px,3vw,36px) auto clamp(26px,3vw,40px)}
+.flipboard::before{content:"";position:absolute;left:50%;top:38%;width:min(1200px,130vw);height:150%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.13),rgba(255,255,255,.04) 45%,transparent 72%)}
+.flipdate{margin:0;--cw:clamp(38px,11.4vw,146px)}
+.fd-cards{display:flex;align-items:flex-end;gap:calc(var(--cw)*.13)}
+.fd-group{display:flex;gap:calc(var(--cw)*.16)}
+.fd-dot{width:calc(var(--cw)*.16);height:calc(var(--cw)*.16);margin-bottom:calc(var(--cw)*.06);background:var(--chrome);border-radius:2px;box-shadow:0 0 12px rgba(255,255,255,.25)}
+.fcard{--w:var(--cw);position:relative;display:block;width:var(--w);height:calc(var(--w)*1.42);perspective:calc(var(--w)*7);
+  font-family:var(--display);font-weight:400;font-size:calc(var(--w)*1.1);line-height:1;border-radius:calc(var(--w)*.09);
+  box-shadow:0 calc(var(--w)*.2) calc(var(--w)*.4) rgba(0,0,0,.75),0 calc(var(--w)*.04) calc(var(--w)*.08) rgba(0,0,0,.6)}
+.fc-h{position:absolute;left:0;right:0;height:50%;overflow:hidden;border:1px solid rgba(255,255,255,.14);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc-top{top:0;border-bottom:0;border-radius:calc(var(--w)*.09) calc(var(--w)*.09) 0 0;transform-origin:50% 100%;background:linear-gradient(180deg,#26272a,#111214)}
+.fc-bot{bottom:0;border-top:0;border-radius:0 0 calc(var(--w)*.09) calc(var(--w)*.09);transform-origin:50% 0;background:linear-gradient(180deg,#0d0e10,#18191c)}
+.fc-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:max(1px,calc(var(--w)*.012));background:#000;box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.fc-h b{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;font-weight:400;
+  background:linear-gradient(180deg,#fff 0%,#ececec 28%,#a2a2a2 48%,#c9c9c9 53%,#f6f6f6 72%,#bdbdbd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.fc-top b{top:0}.fc-bot b{top:-100%}
+.fc-flap{z-index:2}
+.fc-flap.fb{transform:rotateX(90deg)}
+.fcard::before,.fcard::after{content:"";position:absolute;top:50%;z-index:3;width:calc(var(--w)*.07);height:calc(var(--w)*.24);transform:translateY(-50%);border-radius:calc(var(--w)*.02);
+  background:linear-gradient(90deg,#5c5c5c,#f4f4f4 40%,#b9b9b9 60%,#6a6a6a);box-shadow:0 1px 2px rgba(0,0,0,.8)}
+.fcard::before{left:calc(var(--w)*-.035)}.fcard::after{right:calc(var(--w)*-.035)}
+.btn-pill{border-radius:999px;border:0;color:#000;height:56px;padding:0 34px;
+  background:linear-gradient(180deg,#fff 0%,#e9ebee 38%,#b9bec6 52%,#f4f5f7 78%,#d4d7dc 100%);box-shadow:0 0 0 1px rgba(255,255,255,.3),0 0 30px -6px rgba(255,255,255,.45),inset 0 1px 0 #fff}
+.btn-pill::before{background:#000;border-radius:inherit}
+.btn-pill:hover{color:#fff}.btn-pill:hover::before{transform:scaleY(1)}
+
+.event-line{font-size:clamp(18px,1.9vw,26px);font-weight:500;letter-spacing:-.005em}
+.event-sub{color:var(--dim);margin-top:6px}
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:880px;margin:52px auto 44px;border:1px solid var(--line);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.event-grid div{padding:22px 18px;border-right:1px solid var(--line);text-align:left}
+.event-grid div:last-child{border-right:0}
+.event-grid dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.event-grid dd{font-family:var(--display);font-size:clamp(24px,2.4vw,34px);text-transform:uppercase;margin-top:6px;line-height:1}
+.tba{display:inline-flex;align-items:center;gap:10px}
+.tba::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.2}}
+.event-ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* what we do */
+.wwd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(40px,6vw,72px)}
+.wwd-head .h-lg{margin-top:24px}
+.wwd-head .lead{max-width:24em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px)}
+.card{position:relative;aspect-ratio:3/4.2;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,2.4vw,34px);border:1px solid var(--line);isolation:isolate}
+.card .frame{position:absolute;inset:0;z-index:-2}
+.card .frame img{filter:brightness(.5)}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.92));transition:opacity .6s}
+.card:hover .frame img{transform:scale(1.07);filter:brightness(.7)}
+.card-num{position:absolute;top:clamp(22px,2.4vw,34px);left:clamp(22px,2.4vw,34px);font-size:12px;letter-spacing:.22em;font-weight:600;color:var(--dim)}
+.card h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(36px,3.6vw,56px);line-height:.95}
+.card p{color:var(--dim);margin-top:12px;font-size:15px;max-width:22em}
+.card-line{height:1px;background:linear-gradient(90deg,#fff,#8c8c8c,#eee);margin-top:22px;transform:scaleX(.18);transform-origin:left;transition:transform .7s var(--ease)}
+.card:hover .card-line{transform:scaleX(1)}
+
+
+/* what we do: cinematic scroll */
+.wwd-seq{height:520vh}
+.wwd-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease);pointer-events:none;filter:brightness(.85)}
+.wwd-seq.intro-live .wwd-vid:not(.wwd-vid-end),.wwd-seq.end-live .wwd-vid-end{opacity:1}
+.wwd-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%),linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 45%)}
+.wwd-seq .stage{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(70px,12vh,140px)}
+.st-intro{justify-content:center!important;align-items:center;text-align:center;padding-bottom:0!important;background:radial-gradient(60% 50% at 50% 50%,rgba(0,0,0,.6),transparent 80%)}
+.st-intro .h-lg{margin:22px 0 20px;font-size:clamp(52px,8.4vw,140px)}
+.st-intro .lead{margin:0 auto}
+.st-num{font-size:12px;font-weight:600;letter-spacing:.24em;color:var(--dim)}
+.st-item h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(72px,13vw,220px);line-height:.86;margin:14px 0 18px;letter-spacing:-.005em}
+.st-item p{font-size:clamp(17px,1.6vw,22px);color:var(--dim);max-width:24em}
+.st-item h3{transform:translateY(30px);transition:transform 1s var(--ease)}
+.st-item.on h3{transform:none}
+.st-final{justify-content:center!important;align-items:center;text-align:center;padding-bottom:0!important}
+.st-final img{width:min(440px,72vw);height:auto}
+.st-final p{margin:22px 0 26px;font-size:clamp(18px,1.8vw,24px);color:var(--dim)}
+.wwd-rail{position:absolute;right:clamp(46px,5vw,80px);top:50%;transform:translateY(-50%);list-style:none;display:flex;flex-direction:column;gap:14px;text-align:right;
+  font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.wwd-rail li{transition:color .4s,transform .4s var(--ease)}
+.wwd-rail li.active{color:#fff;transform:translateX(-6px)}
+@media (max-width:760px){
+  .wwd-seq{height:440vh}
+  .wwd-rail{display:none}
+  .wwd-scrim{background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.1) 60%)}
+  .wwd-seq .stage{padding-bottom:110px}
+}
+
+/* apply */
+.apply{background:#fff;color:#000}
+.apply .label{color:rgba(0,0,0,.55)}
+.apply-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,110px);align-items:start}
+.apply-intro{position:sticky;top:110px}
+.apply-intro .h-xl{font-size:clamp(72px,10vw,168px);margin:24px 0 28px}
+.apply-intro .lead{color:rgba(0,0,0,.65)}
+.apply-img{aspect-ratio:16/10;margin-top:40px}
+.apply-img img{filter:contrast(1.05)}
+.apply-img:hover img{transform:scale(1.04)}
+.preview-pill{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,0,0,.6);border:1px solid rgba(0,0,0,.18);padding:8px 14px;border-radius:99px}
+.preview-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#000;opacity:.45}
+.form{border:1px solid #000;padding:clamp(24px,4vw,56px)}
+.form-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.form-top h3{font-family:var(--display);font-weight:400;font-size:30px;text-transform:uppercase;line-height:1}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:28px 26px}
+.full{grid-column:1/-1}
+.field{position:relative}
+.field label{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.field label small{font-weight:500;letter-spacing:.1em;color:rgba(0,0,0,.65);margin-left:6px}
+.field input,.field select{width:100%;height:50px;border:0;border-bottom:1px solid rgba(0,0,0,.25);background:transparent;font-size:17px;padding:0;border-radius:0;outline:none;color:#000;-webkit-appearance:none;appearance:none}
+.field select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23000' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center}
+.field input::placeholder{color:rgba(0,0,0,.45)}
+.field .bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:#000;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.field input:focus~.bar,.field select:focus~.bar{transform:scaleX(1)}
+.field.err input,.field.err select{border-bottom-color:#000}
+.field .msg{font-size:12px;margin-top:6px;min-height:0;display:none}
+.field.err .msg{display:block}
+.form-foot{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.form .btn-primary{background:#000;color:#fff;border-color:#000;height:62px;padding:0 40px}
+.form .btn-primary::before{background:#fff}
+.form .btn-primary:hover{color:#000}
+.note{font-size:13px;color:rgba(0,0,0,.68);max-width:22em}
+.result{display:none;margin-top:28px;border:1px solid #000;padding:22px 24px;font-size:15px}
+.result strong{display:block;font-family:var(--display);font-weight:400;font-size:24px;text-transform:uppercase;margin-bottom:6px}
+.result.show{display:block;animation:up .6s var(--ease) both}
+
+/* footer */
+.ftr{padding:clamp(70px,9vw,120px) var(--pad) 32px;border-top:1px solid var(--line)}
+.ftr-big{width:min(620px,86vw)}
+.ftr{position:relative;overflow:hidden;isolation:isolate}
+.ftr-bg{position:absolute;inset:0;z-index:-1}
+.ftr-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 57%;display:block;filter:brightness(.5) contrast(1.1)}
+.ftr-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 22%,rgba(0,0,0,.35) 50%,rgba(0,0,0,.7) 78%,#000 100%),linear-gradient(90deg,rgba(0,0,0,.65),transparent 55%)}
+.ftr-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px;margin-top:clamp(40px,6vw,80px);padding-top:30px;border-top:1px solid var(--line)}
+.ftr-row h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:12px}
+.ftr-row a,.ftr-row p{font-size:15px}
+.ftr-row a{display:inline-flex;gap:8px;align-items:center;position:relative}
+.ftr-row a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.ftr-row a:hover::after{transform:scaleX(1);transform-origin:left}
+.ftr-base{display:flex;justify-content:space-between;gap:20px;margin-top:60px;font-size:12px;color:var(--faint);letter-spacing:.06em;flex-wrap:wrap}
+
+/* mobile sticky CTA */
+.mcta{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.r2{transition-delay:.12s}.rv.r3{transition-delay:.24s}
+.clip{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease)}
+.clip.in{clip-path:inset(0 0 0 0)}
+
+/* responsive */
+@media (max-width:1080px){
+  .nav{gap:24px}
+  .nav .ig-btn{display:none}
+}
+@media (max-width:900px){
+  .about-grid,.apply-grid{grid-template-columns:1fr}
+  .apply-intro{position:static}
+  .cards{grid-template-columns:1fr}
+  .card{aspect-ratio:auto;min-height:440px}
+  .wwd-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .ftr-row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .burger{display:block;z-index:2}
+  .nav{position:fixed;inset:0;background:#000;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:0 var(--pad);
+    opacity:0;pointer-events:none;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s}
+  .menu-open .nav{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .4s var(--ease)}
+  .nav a.link{font-family:var(--display);font-size:56px;letter-spacing:0;font-weight:400;line-height:1.1;transform:translateY(20px);opacity:0;transition:transform .6s var(--ease),opacity .6s}
+  .menu-open .nav a.link{transform:none;opacity:1}
+  .menu-open .nav a.link:nth-child(2){transition-delay:.06s}
+  .menu-open .nav a.link:nth-child(3){transition-delay:.12s}
+  .nav a.link::after{display:none}
+  .nav .nav-btns{margin-top:30px}
+  .nav .ig-btn{display:inline-flex}
+  .logo{position:relative;z-index:2}
+  .menu-open .hdr{-webkit-backdrop-filter:none;backdrop-filter:none;background:transparent;border-color:transparent}
+  .hero{padding-bottom:110px}
+  .hero h1{width:94vw}
+  .logo img{height:32px}
+  .hero-ctas .btn{flex:1 1 100%}
+  .scrollcue{display:none}
+  .about-facts{grid-template-columns:1fr 1fr 1fr}
+  .about-facts dd{font-size:18px}
+  .event-grid{grid-template-columns:1fr}
+  .event-grid div{border-right:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .event-grid div:last-child{border-bottom:0}
+  .event-grid dd{margin-top:0}
+  .event-ctas .btn{flex:1 1 100%}
+  .fields{grid-template-columns:1fr}
+  .form-foot .btn{width:100%}
+  .ftr-row{grid-template-columns:1fr}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;transform:translateY(140%);transition:transform .5s var(--ease)}
+  .mcta.show{transform:none}
+  .mcta .btn{width:100%;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.intro{opacity:1;transform:none}.clip{clip-path:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 1. HEADER -->
+<header class="hdr" id="hdr">
+  <a href="#top" class="logo" aria-label="EXCESS home"><img src="img/logo-sm.png" alt="EXCESS" width="440" height="193"></a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="link" href="#about">About</a>
+    <a class="link" href="#events">Events</a>
+    <a class="link accent" href="#apply">Apply to DJ</a>
+    <div class="nav-btns">
+      <a class="btn btn-ghost btn-sm ig-btn icon-btn" href="https://www.instagram.com/excesscollective/" target="_blank" rel="noopener" aria-label="EXCESS on Instagram (@excesscollective)" title="@excesscollective"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor"/></svg></a>
+    </div>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="top">
+<span id="main" tabindex="-1"></span>
+<!-- 2. HERO -->
+<div class="hero-pin" id="heroPin">
+<section class="hero">
+  <div class="hero-bg" id="heroBg">
+    <video id="heroVid" class="bgvid" muted loop playsinline autoplay preload="auto" poster="img/hero-poster.jpg" aria-hidden="true"
+           data-src="video/hero.mp4" data-src-m="video/hero-m.mp4"></video>
+  </div>
+  <h1 class="intro d1">
+    <span class="logo-mark">
+      <picture><source type="image/webp" srcset="img/logo.webp"><img src="img/logo.png" alt="EXCESS" width="1305" height="573" fetchpriority="high"></picture><span class="sr-only"> — house music events in Tempe, AZ</span>
+      <span class="sheen" aria-hidden="true"></span>
+    </span>
+  </h1>
+  <div class="hero-rest" id="heroRest">
+    <p class="tagline intro d2">Beyond the ordinary.<br><em>Where the music moves you.</em></p>
+    <p class="loc hero-loc intro d2">Tempe, AZ</p>
+    <div class="hero-ctas intro d3">
+      <a class="btn btn-primary" href="#apply">Apply to DJ <span class="arr">&rarr;</span></a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/excesscollective/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor"/></svg>Follow @excesscollective</a>
+    </div>
+  </div>
+  <span class="cue-wrap" id="heroCue"><span class="scrollcue loc intro d4"><i></i>Scroll</span></span>
+  <div class="hero-dim" id="heroDim" aria-hidden="true"></div>
+</section>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Beyond the ordinary</span><span><b>House music</b></span><span>Where the music moves you</span><span><b>Tempe, AZ</b></span><span>DJ Stations</span><span><b>EXCESS®</b></span>
+    <span>Beyond the ordinary</span><span><b>House music</b></span><span>Where the music moves you</span><span><b>Tempe, AZ</b></span><span>DJ Stations</span><span><b>EXCESS®</b></span>
+  </div>
+</div>
+
+<!-- 3. ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="label rv">About</span>
+      <h2 class="h-lg rv r2">New to the scene. Built for the music.</h2>
+      <p class="lead rv r2">EXCESS® / XS Collective is a new DJ and house music events company based in Tempe, Arizona.</p>
+      <p class="lead rv r3">We create house music events and DJ stations: spaces where DJs can play, connect and be heard, and where the crowd comes for the sound.</p>
+      <dl class="about-facts rv r3">
+        <div><dt>Based in</dt><dd>Tempe, AZ</dd></div>
+        <div><dt>Sound</dt><dd>House music</dd></div>
+        <div><dt>Format</dt><dd>Events + DJ stations</dd></div>
+      </dl>
+    </div>
+    <figure class="frame about-img clip">
+      <img src="img/about.jpg" alt="DJ hands on a mixer" loading="lazy" decoding="async">
+      <figcaption class="frame-tag">Where the music moves you</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. NEXT EVENT -->
+<section class="event" id="events">
+  <div class="event-bg"><picture><source media="(max-width:760px)" srcset="img/event-m-poster.jpg"><img src="img/event-poster.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"></picture></div>
+  <div class="event-inner wrap">
+    <span class="label rv">Next event</span>
+    <div class="flipboard rv r2">
+      <h2 class="flipdate" aria-label="January 12, 2027"><span class="fd-cards" aria-hidden="true"><span class="fd-group"><span class="fcard" data-v="0"><span class="fc-h fc-top"><b>0</b></span><span class="fc-h fc-bot"><b>0</b></span><span class="fc-h fc-top fc-flap ft"><b>0</b></span><span class="fc-h fc-bot fc-flap fb"><b>0</b></span></span><span class="fcard" data-v="1"><span class="fc-h fc-top"><b>1</b></span><span class="fc-h fc-bot"><b>1</b></span><span class="fc-h fc-top fc-flap ft"><b>1</b></span><span class="fc-h fc-bot fc-flap fb"><b>1</b></span></span></span><span class="fd-dot"></span><span class="fd-group"><span class="fcard" data-v="1"><span class="fc-h fc-top"><b>1</b></span><span class="fc-h fc-bot"><b>1</b></span><span class="fc-h fc-top fc-flap ft"><b>1</b></span><span class="fc-h fc-bot fc-flap fb"><b>1</b></span></span><span class="fcard" data-v="2"><span class="fc-h fc-top"><b>2</b></span><span class="fc-h fc-bot"><b>2</b></span><span class="fc-h fc-top fc-flap ft"><b>2</b></span><span class="fc-h fc-bot fc-flap fb"><b>2</b></span></span></span><span class="fd-dot"></span><span class="fd-group"><span class="fcard" data-v="2"><span class="fc-h fc-top"><b>2</b></span><span class="fc-h fc-bot"><b>2</b></span><span class="fc-h fc-top fc-flap ft"><b>2</b></span><span class="fc-h fc-bot fc-flap fb"><b>2</b></span></span><span class="fcard" data-v="7"><span class="fc-h fc-top"><b>7</b></span><span class="fc-h fc-bot"><b>7</b></span><span class="fc-h fc-top fc-flap ft"><b>7</b></span><span class="fc-h fc-bot fc-flap fb"><b>7</b></span></span></span></span></h2>
+      <a class="btn btn-pill" href="#apply">Apply to DJ <span class="arr">&rarr;</span></a>
+    </div>
+    <p class="event-line rv r2">Next event coming soon.</p>
+    <p class="event-sub rv r2">Location and lineup TBA.</p>
+    <dl class="event-grid rv r3">
+      <div><dt>Date</dt><dd>01.12.27</dd></div>
+      <div><dt>Location</dt><dd class="tba">TBA</dd></div>
+      <div><dt>Lineup</dt><dd class="tba">TBA</dd></div>
+    </dl>
+    <div class="event-ctas rv r3">
+      <a class="btn btn-ghost" href="https://www.instagram.com/excesscollective/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor"/></svg>Get updates on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WHAT WE DO: cinematic scroll sequence (scroll-exploded-product runtime) -->
+<section class="seq wwd-seq" id="what" data-seq="seq/wwd/" data-count="106" data-fit="cover" data-smooth="0.16"
+         data-focus="0:0.5,0.3:0.5,0.55:0.55,1:0.45">
+  <div class="sticky">
+    <canvas class="seq-canvas" aria-hidden="true"></canvas>
+    <video class="wwd-vid bgvid" muted loop playsinline preload="none" aria-hidden="true" poster="img/wwd-poster.jpg" data-src="video/wwd.mp4" data-src-m="video/wwd-m.mp4"></video>
+    <video class="wwd-vid wwd-vid-end" muted loop playsinline preload="none" aria-hidden="true" poster="img/wwd-end-poster.jpg" data-src="video/wwd-end.mp4" data-src-m="video/wwd-end-m.mp4"></video>
+    <div class="seq-shade" aria-hidden="true"></div>
+    <div class="wwd-scrim" aria-hidden="true"></div>
+
+    <div class="stage st-intro" data-from="0" data-to="0.09">
+      <span class="label">What we do</span>
+      <h2 class="h-lg">Events. Stations.<br>Community.</h2>
+      <p class="lead">Three things, one focus: house music in Tempe.</p>
+    </div>
+
+    <div class="stage st-item" data-from="0.12" data-to="0.27" data-step="0">
+      <span class="st-num">01 / 03</span>
+      <h3>Events</h3>
+      <p>House music events built around the sound and the dance floor.</p>
+    </div>
+    <div class="stage st-item" data-from="0.36" data-to="0.53" data-step="1">
+      <span class="st-num">02 / 03</span>
+      <h3>DJ Stations</h3>
+      <p>Stations and spaces for DJs to set up, play and get heard.</p>
+    </div>
+    <div class="stage st-item" data-from="0.62" data-to="0.8" data-step="2">
+      <span class="st-num">03 / 03</span>
+      <h3>Community</h3>
+      <p>Bringing together DJs and the crowd of the Tempe scene.</p>
+    </div>
+
+    <div class="stage st-final" data-from="0.9" data-to="1">
+      <img src="img/logo-sm.png" alt="EXCESS" width="440" height="193" loading="lazy">
+      <p>Want to play the next one?</p>
+      <a class="btn btn-primary" href="#apply">Apply to DJ <span class="arr">&rarr;</span></a>
+    </div>
+
+    <ol class="wwd-rail" aria-hidden="true">
+      <li>Events</li><li>DJ Stations</li><li>Community</li>
+    </ol>
+    <div class="seq-progress" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- 6. APPLY TO DJ -->
+<section class="sec apply" id="apply">
+  <div class="wrap apply-grid">
+    <div class="apply-intro">
+      <span class="label rv">For DJs</span>
+      <h2 class="h-xl rv r2">Apply<br>to DJ</h2>
+      <p class="lead rv r3">Want to play an EXCESS® event? Send us who you are and what you sound like. Share your SoundCloud and a mix so we can listen.</p>
+      <figure class="frame apply-img clip">
+        <img src="img/apply.jpg" alt="Turntable needle on a vinyl record" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <form class="form rv r2" id="djform" novalidate>
+      <div class="form-top">
+        <h3>DJ application</h3>
+        <span class="preview-pill">Preview — submissions open soon</span>
+      </div>
+      <div class="fields">
+        <div class="field full">
+          <label for="f-name">DJ name</label>
+          <input id="f-name" name="dj_name" type="text" autocomplete="nickname" placeholder="Your DJ name" required>
+          <span class="bar"></span><span class="msg" id="err-1">Add your DJ name.</span>
+        </div>
+        <div class="field">
+          <label for="f-ig">Instagram</label>
+          <input id="f-ig" name="instagram" type="text" placeholder="@yourhandle" autocapitalize="off" required>
+          <span class="bar"></span><span class="msg" id="err-2">Add your Instagram handle.</span>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+          <span class="bar"></span><span class="msg" id="err-3">Enter a valid email.</span>
+        </div>
+        <div class="field">
+          <label for="f-sc">SoundCloud link</label>
+          <input id="f-sc" name="soundcloud" type="url" placeholder="https://soundcloud.com/..." autocapitalize="off" required>
+          <span class="bar"></span><span class="msg" id="err-4">Paste a full link (https://...).</span>
+        </div>
+        <div class="field">
+          <label for="f-mix">Mix link</label>
+          <input id="f-mix" name="mix" type="url" placeholder="https://..." autocapitalize="off" required>
+          <span class="bar"></span><span class="msg" id="err-5">Paste a full link (https://...).</span>
+        </div>
+        <div class="field">
+          <label for="f-genre">Genre</label>
+          <select id="f-genre" name="genre" required>
+            <option value="" disabled selected>Select a genre</option>
+            <option>House</option>
+            <option>Deep House</option>
+            <option>Tech House</option>
+            <option>Afro House</option>
+            <option>Melodic House</option>
+            <option>Techno</option>
+            <option>Other</option>
+          </select>
+          <span class="bar"></span><span class="msg" id="err-6">Choose a genre.</span>
+        </div>
+        <div class="field">
+          <label for="f-city">City</label>
+          <input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="Tempe, AZ" required>
+          <span class="bar"></span><span class="msg" id="err-7">Add your city.</span>
+        </div>
+      </div>
+      <div class="form-foot">
+        <button class="btn btn-primary" type="submit">Apply to DJ <span class="arr">&rarr;</span></button>
+        <p class="note">This form is a preview. Applications are not being received yet.</p>
+      </div>
+      <div class="result" id="result" role="status" aria-live="polite">
+        <strong>Preview only</strong>
+        Your details look good, but nothing was sent. DJ submissions open soon. Follow <a href="https://www.instagram.com/excesscollective/" target="_blank" rel="noopener" style="text-decoration:underline">@excesscollective</a> to know when.
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- 7. FOOTER -->
+<footer class="ftr">
+  <div class="ftr-bg" aria-hidden="true"><picture><source type="image/webp" srcset="img/footer.webp"><img src="img/footer.jpg" alt="" width="853" height="1121" loading="lazy" decoding="async"></picture></div>
+  <div class="wrap">
+    <div class="ftr-big rv"><span class="logo-mark"><picture><source type="image/webp" srcset="img/logo.webp"><img src="img/logo.png" alt="EXCESS" width="1305" height="573" loading="lazy"></picture></span></div>
+    <div class="ftr-row">
+      <div>
+        <h4>XS Collective</h4>
+        <p>Beyond the ordinary.<br>Where the music moves you.</p>
+      </div>
+      <div>
+        <h4>Based in</h4>
+        <p>Tempe, AZ</p>
+      </div>
+      <div class="ftr-col-ig">
+        <h4>Instagram</h4>
+        <a class="ftr-ig" aria-label="EXCESS on Instagram (@excesscollective)" href="https://www.instagram.com/excesscollective/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor"/></svg></a>
+      </div>
+      <div>
+        <h4>SoundCloud</h4>
+        <a href="https://on.soundcloud.com/tI0GeNZLuVQx9DjOn2" target="_blank" rel="noopener" aria-label="Brian Garcia on SoundCloud"><svg class="ico ico-sc" viewBox="0 0 32 18" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="0" y="10" width="1.6" height="6" rx=".8"/><rect x="3" y="8" width="1.6" height="8" rx=".8"/><rect x="6" y="6" width="1.6" height="10" rx=".8"/><rect x="9" y="4.5" width="1.6" height="11.5" rx=".8"/><rect x="12" y="3" width="1.6" height="13" rx=".8"/><path d="M15 2.6C16.3 1.6 18 1 19.8 1c4 0 7.3 2.9 7.8 6.7.4-.1.8-.2 1.2-.2 2.4 0 4.2 1.9 4.2 4.3S31.2 16 28.8 16H15z"/></g></svg>Brian Garcia</a>
+      </div>
+    </div>
+    <div class="ftr-base">
+      <span>&copy; <span id="yr">2026</span> EXCESS® / XS Collective</span>
+      <a href="#apply">Apply to DJ &rarr;</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta"><a class="btn btn-primary" href="#apply">Apply to DJ <span class="arr">&rarr;</span></a></div>
+
+<script src="js/cinematic-seq.js"></script>
+<script>
+(function(){
+  var d=document, hdr=d.getElementById('hdr'), body=d.body, mcta=d.getElementById('mcta');
+  d.getElementById('yr').textContent=new Date().getFullYear();
+
+  // header + mobile CTA on scroll
+  var apply=d.getElementById('apply'), applyVisible=false, footVisible=false, finalOn=false;
+  function onScroll(){
+    var y=window.scrollY;
+    hdr.classList.toggle('scrolled',y>40);
+    mcta.classList.toggle('show',y>window.innerHeight*.7 && !applyVisible && !footVisible && !finalOn);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+
+  // what-we-do rail follows the active stage
+  var wwd=d.getElementById('what'), rail=wwd.querySelectorAll('.wwd-rail li');
+  wwd.addEventListener('seq:stage',function(e){var i=e.detail.stage.getAttribute('data-step'); if(i==null)return;
+    rail[+i].classList.toggle('active',e.detail.on)});
+  wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-final')){ finalOn=e.detail.on; onScroll(); } });
+  // intro: the crowd photo comes alive (AI video), then hands over to the scroll frames
+  var wvid=wwd.querySelector('.wwd-vid:not(.wwd-vid-end)'), evid=wwd.querySelector('.wwd-vid-end');
+  function introLive(on){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) on=false; wwd.classList.toggle('intro-live',on); if(wvid.currentSrc){ if(on){var pr=wvid.play(); if(pr&&pr.catch)pr.catch(function(){});} else setTimeout(function(){ if(!wwd.classList.contains('intro-live')) wvid.pause(); },900); } }
+  wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-intro')) introLive(e.detail.on); });
+  // final screen: the last crowd photo comes alive too
+  function endLive(on){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) on=false; wwd.classList.toggle('end-live',on);
+    if(on){ if(!evid.currentSrc){ evid.src=innerWidth<=760?evid.dataset.srcM:evid.dataset.src; } var pr=evid.play(); if(pr&&pr.catch)pr.catch(function(){}); }
+    else setTimeout(function(){ if(!wwd.classList.contains('end-live')) evid.pause(); },900); }
+  wwd.addEventListener('seq:stage',function(e){ if(e.detail.stage.classList.contains('st-final')) endLive(e.detail.on); });
+  introLive(!!wwd.querySelector('.st-intro.on') || wwd.getBoundingClientRect().top>0);
+
+
+  // hero: pinned scroll, the hero logo shrinks and lands on the header logo
+  (function(){
+    var pin=d.getElementById('heroPin'); if(!pin||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var h1=pin.querySelector('h1'), mark=h1.querySelector('.logo-mark'), bg=d.getElementById('heroBg'),
+        rest=d.getElementById('heroRest'), cue=d.getElementById('heroCue'), dim=d.getElementById('heroDim'),
+        hlogo=d.querySelector('.hdr .logo img'), ctas=rest.querySelector('.hero-ctas'), root=d.documentElement, last=-1;
+    function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+    function frame(){
+      var r=pin.getBoundingClientRect(), span=r.height-innerHeight, p=span>0?Math.min(1,Math.max(0,-r.top/span)):0;
+      if(p!==last){
+        last=p; var e=ease(p);
+        var a=h1.getBoundingClientRect(), b=hlogo.getBoundingClientRect();
+        var sc=b.width/a.width, dx=b.left-a.left, dy=b.top-a.top;
+        mark.style.transform='translate3d('+(dx*e)+'px,'+(dy*e)+'px,0) scale('+(1+(sc-1)*e)+')';
+        mark.style.opacity=p>.96?0:1;
+        root.classList.toggle('hero-top',p<.96);
+        bg.style.transform='scale('+(1+p*.16)+')';
+        dim.style.opacity=(p*.55).toFixed(3);
+        var f=Math.min(1,p*2.4);
+        rest.style.opacity=(1-f).toFixed(3); rest.style.transform='translateY('+(-f*70)+'px)';
+        rest.style.pointerEvents=f>.5?'none':'';
+        // hide the scroll cue when the screen is too short and it would sit on the buttons
+        var cr=ctas.getBoundingClientRect(), qr=cue.firstElementChild.getBoundingClientRect(), cb=cr.bottom+f*70;
+        var clash=qr.top<cb+24 && qr.left<cr.right+24 && qr.right>cr.left-24;
+        cue.style.opacity=clash?0:(1-Math.min(1,p*5)).toFixed(3);
+      }
+      requestAnimationFrame(frame);
+    }
+    root.classList.add('hero-top'); requestAnimationFrame(frame);
+    addEventListener('resize',function(){last=-1});
+  })();
+
+
+  // background videos (hero + event): load the right size, play only while on screen, poster only with reduced motion
+  (function(){
+    var still=matchMedia('(prefers-reduced-motion:reduce)').matches, small=innerWidth<=760;
+    d.querySelectorAll('video.bgvid').forEach(function(v){
+      if(small && v.dataset.posterM) v.poster=v.dataset.posterM;
+      if(still){ v.removeAttribute('autoplay'); return; }
+      var loaded=false;
+      new IntersectionObserver(function(es){es.forEach(function(e){
+        if(e.isIntersecting){
+          if(!loaded){ v.src=small?v.dataset.srcM:v.dataset.src; loaded=true; }
+          var p=v.play(); if(p&&p.catch) p.catch(function(){});
+        } else if(loaded){ v.pause(); }
+      })},{rootMargin:'200px 0px'}).observe(v);
+    });
+  })();
+
+  // mobile menu
+  var burger=d.getElementById('burger');
+  burger.addEventListener('click',function(){
+    var open=body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded',open); burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    body.style.overflow=open?'hidden':'';
+  });
+  d.addEventListener('keydown',function(e){ if(e.key==='Escape' && body.classList.contains('menu-open')){ burger.click(); burger.focus(); } });
+  d.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){
+    body.classList.remove('menu-open'); body.style.overflow=''; burger.setAttribute('aria-expanded','false');
+  })});
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  d.querySelectorAll('.rv,.clip').forEach(function(el){io.observe(el)});
+  new IntersectionObserver(function(es){es.forEach(function(e){applyVisible=e.isIntersecting});onScroll()},{threshold:.05}).observe(apply);
+  new IntersectionObserver(function(es){es.forEach(function(e){footVisible=e.isIntersecting});onScroll()}).observe(d.querySelector('.ftr'));
+
+  // subtle parallax on event background
+  var px=d.querySelector('[data-parallax]'), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(px && !reduce){
+    var sec=px.parentElement, ticking=false;
+    window.addEventListener('scroll',function(){ if(ticking)return; ticking=true; requestAnimationFrame(function(){
+      var r=sec.getBoundingClientRect(), p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+      px.style.transform='translate3d(0,'+(p*-8)+'%,0)'; ticking=false;
+    })},{passive:true});
+  }
+
+  // next event: split-flap board, cascade reveal of the date
+  (function(){
+    var board=d.querySelector('.flipboard'); if(!board) return;
+    var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function parts(el){ if(!el._p){ var k=el.children; el._p={t:k[0].firstChild,b:k[1].firstChild,ft:k[2],fb:k[3]}; if(el._v==null) el._v=el.getAttribute('data-v'); } return el._p; }
+    function setAll(el,v){ var c=parts(el); el._v=v; [c.t,c.b,c.ft.firstChild,c.fb.firstChild].forEach(function(n){ n.textContent=v; }); }
+    function flip(el,nv,dur,bounce){
+      var c=parts(el), o=el._v; if(o===nv) return Promise.resolve(); el._v=nv;
+      if(reduce||!c.ft.animate){ setAll(el,nv); return Promise.resolve(); }
+      c.t.textContent=nv; c.b.textContent=o; c.ft.firstChild.textContent=o; c.fb.firstChild.textContent=nv;
+      var h=Math.round(dur*.42);
+      var a1=c.ft.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-90deg)'}],{duration:h,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'});
+      var kf=bounce?[{transform:'rotateX(90deg)'},{transform:'rotateX(-12deg)',offset:.62},{transform:'rotateX(5deg)',offset:.82},{transform:'rotateX(0deg)'}]
+                   :[{transform:'rotateX(90deg)'},{transform:'rotateX(0deg)'}];
+      var a2=c.fb.animate(kf,{duration:dur-h,delay:h,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+      return a2.finished.then(function(){ if(el._v===nv){ c.b.textContent=nv; c.ft.firstChild.textContent=nv; } a1.cancel(); a2.cancel(); },function(){});
+    }
+    // date: starts on other digits, then flips left to right (90 ms apart) through random digits and lands on 01.12.27
+    var dcards=[].slice.call(board.querySelectorAll('.flipdate .fcard'));
+    if(!reduce){
+      dcards.forEach(function(el){ setAll(el,String((+el.dataset.v+3+Math.floor(Math.random()*6))%10)); });
+      new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(!e.isIntersecting) return; o.disconnect();
+        dcards.forEach(function(el,i){ setTimeout(function(){
+          var n=0; (function step(){
+            if(n++<3){ var r; do{ r=String(Math.floor(Math.random()*10)); }while(r===el._v||r===el.dataset.v); flip(el,r,100,false).then(step); }
+            else flip(el,el.dataset.v,300,true);
+          })();
+        },i*90); });
+      }); },{threshold:.45}).observe(board.querySelector('.flipdate'));
+    }
+  })();
+
+  // form: preview only, validates locally, sends nothing
+  var form=d.getElementById('djform'), result=d.getElementById('result');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault(); var ok=true, first=null;
+    form.querySelectorAll('.field').forEach(function(f){
+      var el=f.querySelector('input,select'), v=(el.value||'').trim(), good=v.length>0;
+      if(good && el.type==='email') good=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if(good && el.type==='url') good=/^https?:\/\/\S+\.\S+/.test(v);
+      f.classList.toggle('err',!good); el.setAttribute('aria-invalid',good?'false':'true');
+      el.setAttribute('aria-describedby',f.querySelector('.msg').id); if(!good){ok=false; first=first||el}
+    });
+    if(!ok){result.classList.remove('show'); first.focus(); return}
+    result.classList.remove('show'); void result.offsetWidth; result.classList.add('show');
+  });
+  form.addEventListener('input',function(e){var f=e.target.closest('.field'); if(f){f.classList.remove('err'); e.target.setAttribute('aria-invalid','false')}});
+})();
+</script>
+</body>
+</html>
